@@ -16,6 +16,10 @@ let highScore = localStorage.getItem("highScore") || 0;
 let score = 0;
 let time = "00-00";
 
+let eatSound = new Audio ("eatSound.mp3");
+let gameoverSound = new Audio ("gameOver.wav");
+let buttonClickSound = new Audio ("mouse-Click.mp3");
+
 highScoreElement.innerText = highScore;
 
 const cols = Math.floor(board.clientWidth / blockWidth);
@@ -48,6 +52,7 @@ blocks[`${row}-${col}`]=block;
 }
 }
 
+
 function render(){
 
 let head=null;
@@ -68,6 +73,8 @@ head={x:snake[0].x-1,y:snake[0].y};
 }
 
 if(head.x<0||head.x>=rows||head.y<0||head.y>=cols){
+    gameoverSound.play();
+    
 
 clearInterval(intervalId);
 
@@ -80,6 +87,7 @@ return;
 }
 
 if(head.x===food.x && head.y===food.y){
+    eatSound.play();
 
 blocks[`${food.x}-${food.y}`].classList.remove("food");
 
@@ -118,6 +126,7 @@ blocks[`${segment.x}-${segment.y}`].classList.add("fill");
 }
 
 startButton.addEventListener("click",()=>{
+    buttonClickSound.play();
 
 modal.style.display="none";
 
@@ -149,6 +158,7 @@ timeElement.innerText=time;
 restartButton.addEventListener("click",restartGame);
 
 function restartGame(){
+    buttonClickSound.play();
 
 blocks[`${food.x}-${food.y}`].classList.remove("food");
 
@@ -188,3 +198,4 @@ else if(event.key==="ArrowLeft") direction="left";
 else if(event.key==="ArrowRight") direction="right";
 
 });
+
